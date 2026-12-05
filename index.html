@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>jae</title>
-<meta name="description" content="Resume of Jaehyeong (Jae) Jang. Computer Science, University of Toronto.">
-<link rel="canonical" href="https://jaehyj.com/2/">
+<meta name="description" content="Jaehyeong Jang. Computer Science, University of Toronto.">
+<meta property="og:title" content="Jaehyeong Jang">
+<meta property="og:description" content="Computer Science, University of Toronto.">
+<meta property="og:url" content="https://jaehyj.com/">
+<link rel="canonical" href="https://jaehyj.com/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -14,253 +17,30 @@
 <!-- Fallback only: Space Grotesk stands in for Neue Machina until its files are added. -->
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<style>
-  /* Resume. Same design pixel (--s) as the landing page. */
-  .cv {
-    width: min(calc(100vw - 32px), max(calc(600 * var(--s)), 470px));
-    margin: 0 auto;
-    padding: calc(29 * var(--s)) 0 calc(38 * var(--s));
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: max(14px, calc(15 * var(--s)));
-    line-height: 1.45;
-  }
-  .cv a { color: inherit; text-decoration: none; }
-  .cv a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-  .cv a:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
-
-  .hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .label {
-    margin: max(64px, calc(112 * var(--s))) 0 max(28px, calc(44 * var(--s)));
-    font-weight: 700;
-    font-size: max(14px, calc(19 * var(--s)));
-    line-height: 1.2;
-    text-transform: uppercase;
-    text-align: center;
-  }
-  section:first-of-type .label { margin-top: 0; }
-
-  /* Each entry opens with three right-aligned columns, like the name block */
-  .entry + .entry { margin-top: max(40px, calc(64 * var(--s))); }
-  .head,
-  .skills {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: max(14px, calc(24 * var(--s)));
-    text-align: right;
-  }
-  .head {
-    align-items: start;
-    font-weight: 700;
-    font-size: max(15px, calc(17 * var(--s)));
-    line-height: 1.25;
-  }
-  .head > * { margin: 0; font: inherit; }
-  .sub { display: block; font-weight: 400; }
-
-  .points {
-    margin: max(16px, calc(24 * var(--s))) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .points li { position: relative; }
-  .points li + li { margin-top: 0.5em; }
-  .points li::before { content: "–"; position: absolute; left: -1em; }
-
-  .skills { grid-template-rows: auto auto; }
-  .skills > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
-  .skills h3 {
-    align-self: end;
-    margin: 0;
-    font-weight: 700;
-    font-size: max(15px, calc(17 * var(--s)));
-    line-height: 1.25;
-  }
-  .skills ul { margin: max(12px, calc(18 * var(--s))) 0 0; padding: 0; list-style: none; }
-
-  .cv-foot.elsewhere { position: static; margin-top: max(80px, calc(150 * var(--s))); }
-
-  /* Wide enough for the numbers to sit beside the text: keep them in view while scrolling */
-  @media (min-width: 641px) {
-    .nav { position: fixed; }
-  }
-  /* Phones: the numbers sit above, as on the other pages */
-  @media (max-width: 640px) {
-    .cv { padding-top: calc(29 * var(--s) + 6 * 45.8 * var(--s) + 48px); }
-    .points li { padding-left: 1em; }
-    .points li::before { left: 0; }
-  }
-
-  @media print {
-    .nav, .cv-foot { display: none; }
-    .cv { width: auto; padding: 0; font-size: 9.5pt; }
-    .label { margin: 18pt 0 8pt; font-size: 10pt; }
-    .head, .skills h3 { font-size: 10pt; }
-    .entry { break-inside: avoid; }
-    .entry + .entry { margin-top: 12pt; }
-  }
-</style>
 </head>
 <body>
-<nav class="nav" aria-label="Sections">
-  <ol class="index">
-    <li><a href="/">1</a></li>
-    <li><a href="/2/" aria-current="page">2</a></li>
-    <li><a href="/3/">3</a></li>
-    <li><a href="/4/">4</a></li>
-    <li><a href="/5/">5</a></li>
-    <li><a href="/6/">6</a></li>
-  </ol>
-</nav>
+<main class="stage">
+  <nav class="nav" aria-label="Sections">
+    <ol class="index">
+      <li><a href="/" aria-current="page">1</a></li>
+      <li><a href="/2/">2</a></li>
+      <li><a href="/3/">3</a></li>
+      <li><a href="/4/">4</a></li>
+      <li><a href="/5/">5</a></li>
+      <li><a href="/6/">6</a></li>
+    </ol>
+  </nav>
 
-<main class="cv">
-  <h1 class="hidden">Resume of Jaehyeong (Jae) Jang</h1>
+  <h1 class="title" aria-label="Jaehyeong Jang, Computer Science, University of Toronto">
+    <span>Jaehyeong<br>Jang</span>
+    <span>Computer<br>Science</span>
+    <span>University of<br>Toronto</span>
+  </h1>
 
-  <section aria-labelledby="education">
-    <h2 class="label" id="education">Education</h2>
-    <article class="entry">
-      <div class="head">
-        <h3>University of<br>Toronto<span class="sub">Toronto, ON</span></h3>
-        <p>Computer Science<br>Specialist</p>
-        <p>Sep 2022 –<br>Apr 2027<span class="sub">Expected</span></p>
-      </div>
-      <ul class="points">
-        <li>Honours Bachelor of Science, focus in Artificial Intelligence</li>
-        <li>Cumulative GPA: 3.61/4.0 | Dean’s List Scholar | UofT International Scholar Award (CAD 100,000)</li>
-        <li>Leave of absence, Jan 2025 – Apr 2026, for mandatory military service (Republic of Korea)</li>
-      </ul>
-    </article>
-  </section>
-
-  <section aria-labelledby="experience">
-    <h2 class="label" id="experience">Experience</h2>
-
-    <article class="entry">
-      <div class="head">
-        <h3>Remeda<span class="sub">Toronto, ON</span></h3>
-        <p>Senior<br>Engineer</p>
-        <p>Sep 2026 –<br>Present</p>
-      </div>
-      <ul class="points">
-        <li>Built an evaluation harness in Python and PyTorch for ATLAS, a clinical decision-support engine extracting structured variables from patient–doctor conversations; a controlled comparison on 100 held-out records traced an <b>87.9% to 76.8%</b> accuracy drop to input format alone, and threshold sweeps showed confidence gating let high-confidence errors through.</li>
-        <li>Added source provenance to the clinical knowledge graph so every extracted code records its origin, and built the ICD-10-CM coding-accuracy baseline that found only 6 of 36 stated diagnoses received the correct code, tracing failures to terminology lookup rather than language understanding.</li>
-        <li>Co-develop MedQX, a multi-turn benchmark testing whether AI can manage a simulated patient across a full clinical encounter; audited its case-selection pipeline across 2,300 generated patients, found defects mislabelling 27.7% of cases, and verified the fix reduced the error rate to zero.</li>
-      </ul>
-    </article>
-
-    <article class="entry">
-      <div class="head">
-        <h3>LG AI Research<span class="sub">Seoul, Korea</span></h3>
-        <p>Machine Learning<br>Engineer</p>
-        <p>Jul 2024 –<br>Sep 2024</p>
-      </div>
-      <ul class="points">
-        <li>Developed early-stage abnormality-detection models in a 4-member team, using raw manufacturing data to flag production defects in in-vehicle infotainment P-OLED displays earlier.</li>
-        <li>Built Random Forest and XGBoost models in Python and scikit-learn across 24+ manufacturing variables.</li>
-        <li>Improved anomaly-screening efficiency by <b>56%</b> over the conventional baseline through feature engineering, cross-validation, and hyperparameter tuning.</li>
-      </ul>
-    </article>
-
-    <article class="entry">
-      <div class="head">
-        <h3>Canadian Urban<br>Institute (CUI)<span class="sub">Toronto, ON</span></h3>
-        <p>Data Science<br>Research Intern</p>
-        <p>May 2024 –<br>Sep 2024</p>
-      </div>
-      <ul class="points">
-        <li>Trained a binary sentiment classifier on 21,000+ Google Maps and Yelp reviews for a City of Toronto AI dashboard covering 80+ Business Improvement Areas, reaching 98%+ accuracy.</li>
-        <li>Developed a computer-vision walkability tool assessing micro- and meso-scale streetscape features (road hygiene, street furniture, safety features), accelerating CUI’s walkability-scoring workflow by approximately <b>250%</b>.</li>
-      </ul>
-    </article>
-
-    <article class="entry">
-      <div class="head">
-        <h3>Hanwha Life<br>Insurance<span class="sub">Seoul, Korea</span></h3>
-        <p>Software Developer<br>Intern</p>
-        <p>Jan 2024 –<br>Apr 2024</p>
-      </div>
-      <ul class="points">
-        <li>Co-developed ONER, an LLM-powered art-investment concierge platform for high-net-worth clients, in a 4-member team; built the Django/Python back end and JavaScript front end with retrieval-based LLM API responses, earning a USD 10,000 award for completeness and creativity.</li>
-      </ul>
-    </article>
-
-    <article class="entry">
-      <div class="head">
-        <h3>Hanwha Life<br>Insurance<span class="sub">Seoul, Korea</span></h3>
-        <p>Venture Capital<br>Investment<br>Global Intern</p>
-        <p>Jun 2023 –<br>Aug 2023</p>
-      </div>
-      <ul class="points">
-        <li>Participated in the due diligence process for Cohere and Agility Robotics.</li>
-        <li>Underwrote private equity deals ranging up to $100M in size, conducting financial analysis on potential targets through examining company filings, presentations, and sell-side reports.</li>
-        <li>Analyzed Korean Infrastructure Investment Trusts (InvITs) deals.</li>
-      </ul>
-    </article>
-  </section>
-
-  <section aria-labelledby="research">
-    <h2 class="label" id="research">Research</h2>
-
-    <article class="entry">
-      <div class="head">
-        <h3>Predicting Cognitive<br>Impairment from<br>Routine Sleep EEG</h3>
-        <p>Research project<span class="sub">Deep learning,<br>sleep EEG</span></p>
-        <p>Nov 2026</p>
-      </div>
-      <ul class="points">
-        <li>Built a CNN predicting future cognitive impairment from routine sleep EEG in 6,600 studies from three U.S. hospitals.</li>
-        <li>Reached an age-conditioned AUROC of <b>0.709</b> under strict leave-one-hospital-out testing (age and sex alone: 0.561); flagging the top 10% of patients caught <b>43%</b> of future diagnoses versus 36% by age.</li>
-        <li>Submitted the results as a first-author abstract to <i>SLEEP 2027</i> (under review).</li>
-      </ul>
-    </article>
-
-    <article class="entry">
-      <div class="head">
-        <h3>Reliability Audit of<br>Statistics Canada<br>Survey Estimates</h3>
-        <p>Research project<span class="sub">Python, pandas,<br>matplotlib</span></p>
-        <p>Sep 2026</p>
-      </div>
-      <ul class="points">
-        <li>Audited <b>56,280</b> published estimates from the Canadian Survey on Business Conditions: 22.9% were graded unusable, rising from 0% for all-industry figures to 37.9% for main-street sectors in small jurisdictions.</li>
-        <li>Showed grades track closeness to 50% (r = 0.66), so standard quality filtering shifts the table’s mean by 2.3 points.</li>
-      </ul>
-    </article>
-  </section>
-
-  <section aria-labelledby="skills">
-    <h2 class="label" id="skills">Technical skills</h2>
-    <div class="skills">
-      <div>
-        <h3>Languages</h3>
-        <ul>
-          <li>Python</li><li>SQL</li><li>C/C++</li><li>Java</li><li>JavaScript</li><li>R</li><li>HTML/CSS</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Machine Learning<br>and Data</h3>
-        <ul>
-          <li>PyTorch</li><li>scikit-learn</li><li>XGBoost</li><li>pandas</li><li>NumPy</li><li>matplotlib</li><li>LLM APIs</li><li>Knowledge graphs</li><li>Model evaluation</li><li>Computer vision</li><li>NLP</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Tools and<br>Systems</h3>
-        <ul>
-          <li>Git/GitHub</li><li>Docker</li><li>Linux</li><li>SSH</li><li>Django</li><li>LaTeX</li><li>QGIS</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <ul class="elsewhere cv-foot" aria-label="Elsewhere">
+  <ul class="elsewhere" aria-label="Elsewhere">
     <li><a href="https://www.linkedin.com/in/jaehyeong-jang-a2097521b" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
     <li><a href="https://github.com/jangjh0421" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="https://www.instagram.com/jaehyj/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
   </ul>
 </main>
 </body>
