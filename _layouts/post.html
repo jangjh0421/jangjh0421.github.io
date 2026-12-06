@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | default: page.excerpt | strip_html | strip_newlines | truncate: 160 | escape }}">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:url" content="https://jaehyj.com{{ page.url }}">
+<link rel="canonical" href="https://jaehyj.com{{ page.url }}">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<!-- Maths: write $$ ... $$ in a post; KaTeX draws it -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+  :root { --navy: #262F82; --navy-deep: #1B225F; }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: max(16px, calc(22 * var(--s)));
+    line-height: 1.32;
+  }
+
+  /* Title: left edge, middle of the screen */
+  .post-title {
+    position: fixed;
+    left: calc(71 * var(--s));
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(270 * var(--s));
+    margin: 0;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* The text sits in the navy block */
+  .post-body {
+    box-sizing: border-box;
+    width: calc(752 * var(--s));
+    min-height: calc(100vh - 154 * var(--s));
+    margin: calc(77 * var(--s)) auto;
+    padding: calc(94 * var(--s)) calc(50 * var(--s)) calc(90 * var(--s));
+    background: var(--navy);
+    color: #fff;
+    overflow-wrap: break-word;
+  }
+  .post-body > :first-child { margin-top: 0; }
+  .post-body > :last-child { margin-bottom: 0; }
+  .post-body p,
+  .post-body ul,
+  .post-body ol,
+  .post-body blockquote,
+  .post-body table,
+  .post-body figure,
+  .post-body .highlighter-rouge,
+  .post-body .katex-display { margin: 0 0 1.32em; }
+  .post-body h2,
+  .post-body h3,
+  .post-body h4 { margin: 2em 0 0.66em; font-size: 1em; font-weight: 700; line-height: 1.2; }
+  .post-body ul,
+  .post-body ol { padding-left: 1.2em; }
+  .post-body li + li { margin-top: 0.3em; }
+  .post-body a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  .post-body a:hover { text-decoration-thickness: 2px; }
+  .post-body a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .post-body img { display: block; max-width: 100%; height: auto; }
+  .post-body hr { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.4); margin: 2em 0; }
+  .post-body blockquote { margin-left: 0; padding-left: 1em; border-left: 2px solid rgba(255, 255, 255, 0.5); }
+  .post-body table { border-collapse: collapse; font-size: 0.8em; display: block; overflow-x: auto; }
+  .post-body th,
+  .post-body td { padding: 0.35em 0.8em 0.35em 0; border-bottom: 1px solid rgba(255, 255, 255, 0.3); text-align: left; }
+
+  /* Code */
+  .post-body code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.82em;
+  }
+  .post-body :not(pre) > code {
+    padding: 0.1em 0.3em;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .post-body pre {
+    margin: 0;
+    padding: 1em 1.1em;
+    overflow-x: auto;
+    background: var(--navy-deep);
+    line-height: 1.45;
+    tab-size: 4;
+  }
+  .post-body pre code { font-size: 0.74em; }
+  /* Rouge highlighting, kept to two tones */
+  .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp, .highlight .ch, .highlight .cpf { color: rgba(255, 255, 255, 0.55); font-style: italic; }
+  .highlight .k, .highlight .kd, .highlight .kn, .highlight .kc, .highlight .kr, .highlight .kt, .highlight .kp, .highlight .ow, .highlight .nb { font-weight: 700; }
+  .highlight .s, .highlight .s1, .highlight .s2, .highlight .sd, .highlight .sb, .highlight .si, .highlight .se, .highlight .sa, .highlight .m, .highlight .mi, .highlight .mf { color: #C8D0FF; }
+  .highlight .err { color: inherit; background: none; }
+
+  .katex { font-size: 1.05em; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+
+  /* Back: bottom right, level with the bottom of the block */
+  .back {
+    position: fixed;
+    right: calc(56 * var(--s));
+    bottom: calc(70 * var(--s));
+    color: inherit;
+    text-decoration: none;
+  }
+  .back:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  .back:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+  @media (max-width: 800px) {
+    .post-title { position: static; transform: none; width: auto; margin: 32px 16px 20px; }
+    .post-body { width: auto; min-height: 0; margin: 0 16px; padding: 28px 20px; }
+    .back { position: static; display: block; width: max-content; margin: 20px 16px 40px auto; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="post-title">{{ page.title | escape }}</h1>
+  <article class="post-body">
+{{ content }}
+  </article>
+</main>
+<a class="back" href="/6/">Back</a>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    if (!window.renderMathInElement) return;
+    renderMathInElement(document.querySelector('.post-body'), {
+      delimiters: [
+        { left: '\\[', right: '\\]', display: true },
+        { left: '$$', right: '$$', display: true },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false
+    });
+  });
+</script>
+</body>
+</html>
