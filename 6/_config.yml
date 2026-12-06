@@ -1,0 +1,17 @@
+# GitHub Pages builds jaehyj.com with Jekyll.
+# Pages 1–5 are plain HTML and are copied as they are.
+# Page 6 is the blog: every Markdown file in _posts becomes a card and a post page.
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+  syntax_highlighter: rouge
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /6/:title/
