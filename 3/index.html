@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>jae</title>
+<meta name="description" content="Photographs by Jaehyeong (Jae) Jang.">
+<link rel="canonical" href="https://jaehyj.com/3/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,21 +14,84 @@
 <!-- Fallback only: Space Grotesk stands in for Neue Machina until its files are added. -->
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<style>
+  .hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Photographs, one after another down the page */
+  .photos {
+    margin: 0;
+    padding: calc(29 * var(--s)) 16px calc(38 * var(--s));
+    list-style: none;
+  }
+  .photos li + li { margin-top: max(56px, calc(120 * var(--s))); }
+  .photos img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, calc(1100 * var(--s)));
+    max-height: min(86vh, calc(760 * var(--s)));
+    margin: 0 auto;
+  }
+
+  .photo-foot.elsewhere { position: static; margin-top: max(80px, calc(150 * var(--s))); padding-bottom: calc(38 * var(--s)); }
+  .photo-foot a { color: inherit; text-decoration: none; }
+  .photo-foot a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  .photo-foot a:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+  /* Wide screens: the numbers stay in view beside the photos */
+  @media (min-width: 1000px) {
+    .nav { position: fixed; }
+  }
+  /* Narrower screens: the numbers sit above the first photo */
+  @media (max-width: 999px) {
+    .photos { padding-top: calc(29 * var(--s) + 6 * 45.8 * var(--s) + 48px); }
+  }
+  @media (max-width: 640px) {
+    .photos img { max-height: none; }
+  }
+</style>
 </head>
 <body>
-<main class="stage">
-  <nav class="nav" aria-label="Sections">
-    <ol class="index">
-      <li><a href="/">1</a></li>
-      <li><a href="/2/">2</a></li>
-      <li><a href="/3/" aria-current="page">3</a></li>
-      <li><a href="/4/">4</a></li>
-      <li><a href="/5/">5</a></li>
-      <li><a href="/6/">6</a></li>
-    </ol>
-  </nav>
+<nav class="nav" aria-label="Sections">
+  <ol class="index">
+    <li><a href="/">1</a></li>
+    <li><a href="/2/">2</a></li>
+    <li><a href="/3/" aria-current="page">3</a></li>
+    <li><a href="/4/">4</a></li>
+    <li><a href="/5/">5</a></li>
+    <li><a href="/6/">6</a></li>
+  </ol>
+</nav>
 
-  <p class="placeholder">This page is not built yet</p>
+<main>
+  <h1 class="hidden">Photographs by Jaehyeong (Jae) Jang</h1>
+  <ul class="photos">
+    <li><img src="01.jpg" width="724" height="1086" alt="Two people in black walking down a narrow brick alley at night, under a streetlight in the rain, yellow flowers in the foreground" decoding="async" fetchpriority="high"></li>
+    <li><img src="02.jpg" width="1207" height="1800" alt="On film: two people laughing under a jacket held over their heads in an alley at night" decoding="async" loading="lazy"></li>
+    <li><img src="03.jpg" width="1800" height="1013" alt="A domed stone building lit gold against the night sky, red flags on the roof" decoding="async" loading="lazy"></li>
+    <li><img src="04.jpg" width="756" height="1038" alt="A bouquet of roses and sunflowers hung upside down from a hanger on a door handle" decoding="async" loading="lazy"></li>
+    <li><img src="05.jpg" width="1024" height="768" alt="A platoon of soldiers posing with raised fists beneath a unit banner" decoding="async" loading="lazy"></li>
+    <li><img src="06.jpg" width="768" height="1024" alt="The blue-lit nave of a Gothic Revival basilica, rows of wooden pews leading to the altar" decoding="async" loading="lazy"></li>
+    <li><img src="07.jpg" width="768" height="1024" alt="The Toronto skyline at sunset, framed by dark trees" decoding="async" loading="lazy"></li>
+    <li><img src="08.jpg" width="768" height="1024" alt="An aerial view of a river and neighbourhoods in autumn colour" decoding="async" loading="lazy"></li>
+    <li><img src="09.jpg" width="768" height="1024" alt="An Air Canada plane at the gate under a deep blue sky" decoding="async" loading="lazy"></li>
+    <li><img src="10.jpg" width="768" height="1024" alt="A hand holding a photo-booth print of a group of friends" decoding="async" loading="lazy"></li>
+    <li><img src="11.jpg" width="768" height="1024" alt="Sunlight falling through a grove of pine trees" decoding="async" loading="lazy"></li>
+    <li><img src="12.jpg" width="768" height="1024" alt="Looking down at an iced coffee held over a uniformed lap on a street corner" decoding="async" loading="lazy"></li>
+    <li><img src="13.jpg" width="768" height="1024" alt="A large red sculpture arching over a walkway between reflecting pools" decoding="async" loading="lazy"></li>
+    <li><img src="14.jpg" width="768" height="1024" alt="A pavilion with upturned eaves in a classical Chinese garden at dusk" decoding="async" loading="lazy"></li>
+  </ul>
+
+  <ul class="elsewhere photo-foot" aria-label="Elsewhere">
+    <li><a href="https://www.instagram.com/jaehyj/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+  </ul>
 </main>
 </body>
 </html>
