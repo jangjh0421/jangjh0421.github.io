@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>jae</title>
+<meta name="description" content="The latest video from Jaehyeong (Jae) Jang on YouTube.">
+<link rel="canonical" href="https://jaehyj.com/4/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,6 +14,25 @@
 <!-- Fallback only: Space Grotesk stands in for Neue Machina until its files are added. -->
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<style>
+  .hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The newest upload on the channel, 16:9, in the middle of the page */
+  .video {
+    display: block;
+    width: min(calc(100vw - 32px), calc(960 * var(--s)), calc((100svh - 220px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: #000;
+  }
+</style>
 </head>
 <body>
 <main class="stage">
@@ -26,7 +47,18 @@
     </ol>
   </nav>
 
-  <p class="placeholder">This page is not built yet</p>
+  <h1 class="hidden">Latest video</h1>
+  <!-- The channel's uploads playlist (UU…) always opens on the newest video, so this updates itself. -->
+  <iframe class="video"
+    src="https://www.youtube-nocookie.com/embed/videoseries?list=UUyHEypiM9jD8ak2OLKVYu9w"
+    title="Latest video from JAEHYEONGJANG on YouTube"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen></iframe>
+
+  <ul class="elsewhere" aria-label="Elsewhere">
+    <li><a href="https://www.youtube.com/@jaehyj/videos" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+  </ul>
 </main>
 </body>
 </html>
